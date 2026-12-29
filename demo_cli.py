@@ -79,7 +79,7 @@ def run_cnn_demo():
         print(f"{c['id']:<10} | {c['name']:<28} | {pred_class:<11} | {conf:>6.2f}% | {status}")
 
     print("-" * 75)
-    print("Conv2D Spatial Inductive Bias: Extracted low-level edges -> mid-level infiltrates -> 100% accuracy.\n")
+    print("Conv2D learns hierarchical spatial features: low-level edges -> intermediate patterns -> higher-level features. Predictions are illustrative; accuracy must be evaluated on held-out data.\n")
 
 
 def run_rnn_demo():
