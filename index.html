@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="VisionSeq AI Static Studio - an educational simulation lab for CNN and sequence concepts.">
+  <title>VisionSeq AI Static Studio</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="mobile-header">
+    <button class="brand" data-nav="overview" aria-label="Open overview">
+      <span class="brand-mark">V</span>
+      <span>VisionSeq <b>Studio</b></span>
+    </button>
+    <button class="icon-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <button class="brand desktop-brand" data-nav="overview">
+      <span class="brand-mark">V</span>
+      <span>VisionSeq <b>Studio</b></span>
+    </button>
+    <nav class="nav-list" aria-label="Studio modules">
+      <button class="nav-item active" data-nav="overview">
+        <span class="nav-icon">01</span><span>Overview</span>
+      </button>
+      <button class="nav-item" data-nav="cnn">
+        <span class="nav-icon">02</span><span>CNN Explorer</span>
+      </button>
+      <button class="nav-item" data-nav="sequence">
+        <span class="nav-icon">03</span><span>Sequence Lab</span>
+      </button>
+      <button class="nav-item" data-nav="compare">
+        <span class="nav-icon">04</span><span>Compare</span>
+      </button>
+      <button class="nav-item" data-nav="learn">
+        <span class="nav-icon">05</span><span>Learning Center</span>
+      </button>
+    </nav>
+    <div class="sidebar-status">
+      <span class="status-dot"></span>
+      <div><small>System status</small><strong>Simulation ready</strong></div>
+    </div>
+  </aside>
+
+  <main class="main-shell">
+    <section class="view active" id="view-overview" aria-labelledby="overview-title">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Education workspace</p>
+          <h1 id="overview-title">VisionSeq AI Static Studio</h1>
+        </div>
+        <div class="simulation-badge"><span></span> Educational simulation</div>
+      </div>
+
+      <div class="hero-grid">
+        <article class="hero-card cyan-card">
+          <div class="hero-copy">
+            <p class="eyebrow">Spatial intelligence</p>
+            <h2>See how CNN filters reveal patterns</h2>
+            <p>Explore a tiny image, apply a 3×3 kernel, and inspect the resulting feature map.</p>
+            <button class="primary-button" data-nav="cnn">Open CNN Explorer <span>→</span></button>
+          </div>
+          <div class="hero-visual cnn-mini" aria-label="Simulated convolution preview">
+            <div class="mini-grid" id="overview-cnn-grid"></div>
+            <div class="mini-arrow">→</div>
+            <div class="mini-grid mini-output" id="overview-output-grid"></div>
+          </div>
+        </article>
+
+        <article class="hero-card violet-card">
+          <div class="hero-copy">
+            <p class="eyebrow">Temporal intelligence</p>
+            <h2>Follow a sequence step by step</h2>
+            <p>Unroll an RNN, move hidden state forward, and compare simple forecast patterns.</p>
+            <button class="primary-button" data-nav="sequence">Open Sequence Lab <span>→</span></button>
+          </div>
+          <div class="sequence-mini" aria-label="Simulated sequence preview">
+            <span>x₁</span><i>→</i><b>h₁</b><i>→</i><b>h₂</b><i>→</i><b>ŷ₃</b>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">Studio modules</p><h2>Choose an exploration path</h2></div>
+      </div>
+      <div class="module-grid">
+        <button class="module-card" data-nav="cnn">
+          <span class="module-number">01</span>
+          <div class="module-icon cyan">⌗</div>
+          <h3>CNN Filter Explorer</h3>
+          <p>Kernel matrices, feature maps, and receptive fields.</p>
+          <span class="module-link">Explore <b>→</b></span>
+        </button>
+        <button class="module-card" data-nav="sequence">
+          <span class="module-number">02</span>
+          <div class="module-icon violet">≈</div>
+          <h3>Sequence Forecast Lab</h3>
+          <p>Hidden states, unrolling, and trend predictions.</p>
+          <span class="module-link">Explore <b>→</b></span>
+        </button>
+        <button class="module-card" data-nav="compare">
+          <span class="module-number">03</span>
+          <div class="module-icon amber">⇄</div>
+          <h3>Vision vs. Sequence</h3>
+          <p>Compare spatial and temporal representations.</p>
+          <span class="module-link">Compare <b>→</b></span>
+        </button>
+        <button class="module-card" data-nav="learn">
+          <span class="module-number">04</span>
+          <div class="module-icon green">?</div>
+          <h3>Learning Center</h3>
+          <p>Intuitive lessons and short knowledge checks.</p>
+          <span class="module-link">Learn <b>→</b></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="view" id="view-cnn" aria-labelledby="cnn-title">
+      <div class="topbar">
+        <div><p class="eyebrow">Spatial module</p><h1 id="cnn-title">CNN Filter / Feature Map Explorer</h1></div>
+        <div class="simulation-badge"><span></span> This is a simulated educational demo</div>
+      </div>
+
+      <div class="workspace-grid cnn-workspace">
+        <article class="panel controls-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">Controls</p><h2>Filter studio</h2></div></div>
+          <label class="field-label" for="input-pattern">Input pattern</label>
+          <select id="input-pattern" class="control">
+            <option value="edge">Vertical edge</option>
+            <option value="corner">Corner</option>
+            <option value="cross">Cross</option>
+            <option value="checker">Checkerboard</option>
+          </select>
+
+          <label class="field-label" for="filter-preset">Filter preset</label>
+          <select id="filter-preset" class="control">
+            <option value="vertical">Vertical edge</option>
+            <option value="horizontal">Horizontal edge</option>
+            <option value="laplacian">Laplacian edge</option>
+            <option value="sharpen">Sharpen</option>
+            <option value="blur">Blur</option>
+            <option value="custom">Custom</option>
+          </select>
+
+          <div class="kernel-section">
+            <div class="field-label-row"><span class="field-label">3×3 kernel</span><button class="text-button" id="reset-kernel">Reset</button></div>
+            <div class="kernel-grid" id="kernel-grid" aria-label="Editable convolution kernel"></div>
+          </div>
+
+          <button class="primary-button full" id="apply-filter">Apply convolution <span>→</span></button>
+          <div class="feedback" id="cnn-feedback" role="status">Ready to inspect an edge pattern.</div>
+        </article>
+
+        <article class="panel canvas-panel">
+          <div class="panel-heading">
+            <div><p class="panel-kicker">Feature map</p><h2>Convolution output</h2></div>
+            <button class="icon-button small" id="animate-filter" aria-label="Replay convolution animation">▶</button>
+          </div>
+          <canvas id="cnn-canvas" width="720" height="500" aria-label="Animated CNN input and feature map visualization"></canvas>
+          <div class="canvas-legend"><span><i class="legend-input"></i>Input</span><span><i class="legend-output"></i>Feature map</span><span><i class="legend-position"></i>Kernel position</span></div>
+        </article>
+      </div>
+
+      <article class="insight-strip">
+        <div class="insight-icon">i</div>
+        <div><h3>What is happening?</h3><p id="cnn-explanation">A 3×3 kernel multiplies and sums a small neighborhood. Strong outputs indicate the pattern the filter was designed to detect.</p></div>
+        <div class="stat-chip"><small>Output range</small><strong id="cnn-range">—</strong></div>
+      </article>
+    </section>
+
+    <section class="view" id="view-sequence" aria-labelledby="sequence-title">
+      <div class="topbar">
+        <div><p class="eyebrow">Temporal module</p><h1 id="sequence-title">RNN / Sequence Forecast Lab</h1></div>
+        <div class="simulation-badge"><span></span> This is a simulated educational demo</div>
+      </div>
+
+      <div class="workspace-grid rnn-workspace">
+        <article class="panel controls-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">Controls</p><h2>Sequence setup</h2></div></div>
+          <label class="field-label" for="sequence-pattern">Sequence pattern</label>
+          <select id="sequence-pattern" class="control">
+            <option value="trend">Gentle trend</option>
+            <option value="sine">Sine wave</option>
+            <option value="spike">Pulse and recovery</option>
+            <option value="mixed">Mixed pattern</option>
+          </select>
+
+          <label class="range-label" for="sequence-noise"><span>Noise</span><output id="noise-output">10%</output></label>
+          <input id="sequence-noise" type="range" min="0" max="30" value="10">
+
+          <label class="range-label" for="forecast-horizon"><span>Forecast horizon</span><output id="horizon-output">5 steps</output></label>
+          <input id="forecast-horizon" type="range" min="3" max="8" value="5">
+
+          <button class="primary-button full" id="run-forecast">Run forecast <span>→</span></button>
+          <button class="secondary-button full" id="step-forecast">Step through RNN</button>
+          <div class="feedback" id="rnn-feedback" role="status">Sequence ready.</div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="panel-kicker">Forecast view</p><h2>Observed + predicted</h2></div>
+            <div class="chart-legend"><span><i class="legend-observed"></i>Observed</span><span><i class="legend-predicted"></i>Predicted</span></div>
+          </div>
+          <div class="chart-wrap"><canvas id="sequence-chart" aria-label="Sequence forecast chart"></canvas></div>
+        </article>
+      </div>
+
+      <article class="panel unroll-panel">
+        <div class="panel-heading"><div><p class="panel-kicker">Unrolling</p><h2>Hidden state timeline</h2></div><span class="step-counter" id="step-counter">Step 0 / 0</span></div>
+        <div class="unroll-track" id="unroll-track" aria-live="polite"></div>
+        <p class="panel-note">At each step, the RNN combines the current input <b>xₜ</b> with the previous hidden state <b>hₜ₋₁</b>: <code>hₜ = tanh(Wₓxₜ + Wₕhₜ₋₁ + b)</code></p>
+      </article>
+    </section>
+
+    <section class="view" id="view-compare" aria-labelledby="compare-title">
+      <div class="topbar">
+        <div><p class="eyebrow">Concept lab</p><h1 id="compare-title">Vision vs. Sequence Concepts</h1></div>
+        <div class="simulation-badge"><span></span> Conceptual comparison only</div>
+      </div>
+      <div class="compare-grid">
+        <article class="compare-card vision">
+          <p class="eyebrow">Spatial</p><h2>CNN</h2><p>Shared filters scan nearby pixels and create spatial feature maps.</p>
+          <div class="pipeline-visual">
+            <span>Pixel grid</span><i>→</i><span>Filters</span><i>→</i><span>Features</span><i>→</i><span>Class</span>
+          </div>
+          <ul><li>Local receptive field</li><li>Weight sharing</li><li>Spatial pooling</li></ul>
+        </article>
+        <article class="compare-card sequence">
+          <p class="eyebrow">Temporal</p><h2>RNN</h2><p>Recurrent state carries information from earlier steps into the next step.</p>
+          <div class="pipeline-visual">
+            <span>x₁</span><i>→</i><span>x₂</span><i>→</i><span>State</span><i>→</i><span>ŷ₃</span>
+          </div>
+          <ul><li>Ordered context</li><li>State sharing over time</li><li>Gates in LSTM/GRU</li></ul>
+        </article>
+      </div>
+      <article class="panel analogy-panel">
+        <div class="panel-heading"><div><p class="panel-kicker">Shared idea</p><h2>Both learn useful representations</h2></div></div>
+        <div class="analogy-grid">
+          <div><span>1</span><h3>Patterns</h3><p>CNN: edges and textures<br>RNN: trends and transitions</p></div>
+          <div><span>2</span><h3>Reuse</h3><p>CNN: filter reused across space<br>RNN: state reused across time</p></div>
+          <div><span>3</span><h3>Hierarchy</h3><p>CNN: parts to objects<br>RNN: steps to meaning</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="view" id="view-learn" aria-labelledby="learn-title">
+      <div class="topbar">
+        <div><p class="eyebrow">Learning center</p><h1 id="learn-title">Core Intuition Guide</h1></div>
+        <div class="simulation-badge"><span></span> High-level educational explanations</div>
+      </div>
+      <div class="learn-layout">
+        <div class="lesson-stack">
+          <article class="lesson-card open">
+            <button class="lesson-toggle" aria-expanded="true"><span><b>01</b> CNN filters</span><i>−</i></button>
+            <div class="lesson-body"><p>A filter is a small weight matrix. It slides across an image, comparing a local patch at each position. The result is a feature map highlighting where the learned pattern is strong.</p><code>feature[y, x] = Σ(input patch × filter)</code></div>
+          </article>
+          <article class="lesson-card">
+            <button class="lesson-toggle" aria-expanded="false"><span><b>02</b> Pooling</span><i>+</i></button>
+            <div class="lesson-body"><p>Pooling reduces spatial resolution while retaining a summary—often the maximum or average. It adds compactness and small translation tolerance, but discards some precise location information.</p></div>
+          </article>
+          <article class="lesson-card">
+            <button class="lesson-toggle" aria-expanded="false"><span><b>03</b> RNN intuition</span><i>+</i></button>
+            <div class="lesson-body"><p>An RNN processes one step at a time. Its hidden state summarizes earlier inputs, allowing the network to consider sequence order. A basic RNN may struggle to preserve very old context.</p></div>
+          </article>
+          <article class="lesson-card">
+            <button class="lesson-toggle" aria-expanded="false"><span><b>04</b> LSTM and GRU gates</span><i>+</i></button>
+            <div class="lesson-body"><p>LSTM cells use gates to decide what to remember, update, and expose. GRUs combine several responsibilities into fewer gates. Both are designed to carry useful context more reliably than a basic RNN.</p></div>
+          </article>
+        </div>
+
+        <aside class="quiz-card">
+          <p class="panel-kicker">Knowledge check</p><h2>Quick quiz</h2>
+          <p id="quiz-progress">Question 1 of 3</p>
+          <h3 id="quiz-question">What does a CNN filter scan across?</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" role="status"></div>
+          <button class="secondary-button full" id="next-question" disabled>Next question</button>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="studio-footer">
+      <div><span class="footer-mark">V</span><strong>VisionSeq AI Static Studio</strong></div>
+      <p><b>Honesty / Educational Note:</b> This experience is a deterministic teaching simulation, not a trained model, medical diagnostic tool, financial predictor, or real-world inference system.</p>
+      <span>Fully client-side · No uploaded data</span>
+    </footer>
+  </main>
+</body>
+</html>
