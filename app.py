@@ -39,10 +39,21 @@ ZIP_BUNDLE_PATH = os.path.join(BASE_DIR, "VisionSeq_AI_Project_Bundle.zip")
 
 # Global model cache
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
 cnn_model: Optional[MedicalVisionCNN] = None
 rnn_models: Dict[str, MarketForecasterRNN] = {}
+
+# Track successful loading of trained model weights
+cnn_model_loaded = False
+rnn_models_loaded: Dict[str, bool] = {
+    "RNN": False,
+    "LSTM": False,
+    "GRU": False,
+}
+
 scaler_bounds = (10.0, 200.0)
 models_ready = False
+
 
 
 @asynccontextmanager
@@ -63,10 +74,20 @@ app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), na
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 
+
 def load_cached_models():
     global cnn_model, rnn_models, scaler_bounds, models_ready
-    cnn_loaded = False
-    rnn_loaded = {}
+    global cnn_model_loaded, rnn_models_loaded
+
+    # Reset loading status before each loading attempt
+    cnn_model_loaded = False
+    rnn_models_loaded = {
+        "RNN": False,
+        "LSTM": False,
+        "GRU": False,
+    }
+    models_ready = False
+
     # Load CNN
     cnn_path = os.path.join(DATA_DIR, "cnn_weights.pth")
     cnn_model = MedicalVisionCNN()
@@ -74,7 +95,7 @@ def load_cached_models():
         try:
             state = torch.load(cnn_path, map_location=DEVICE, weights_only=True)
             cnn_model.load_state_dict(state)
-            cnn_loaded = True
+            cnn_model_loaded = True
             print(f"Loaded CNN weights from {cnn_path}")
         except Exception as exc:
             print(f"WARNING: CNN weights could not be loaded safely: {type(exc).__name__}: {exc}")
@@ -91,13 +112,13 @@ def load_cached_models():
             try:
                 state = torch.load(path, map_location=DEVICE, weights_only=True)
                 m.load_state_dict(state)
-                rnn_loaded[ctype] = True
+                rnn_models_loaded[ctype] = True
                 print(f"Loaded {ctype} weights from {path}")
             except Exception as exc:
-                rnn_loaded[ctype] = False
+                rnn_models_loaded[ctype] = False
                 print(f"WARNING: {ctype} weights could not be loaded safely: {type(exc).__name__}: {exc}")
         else:
-            rnn_loaded[ctype] = False
+            rnn_models_loaded[ctype] = False
             print(f"WARNING: {ctype} weights not found at {path}")
         m.to(DEVICE)
         m.eval()
@@ -121,7 +142,7 @@ def load_cached_models():
     else:
         print(f"WARNING: Scaler bounds not found at {scaler_path}; defaults retained")
 
-    models_ready = cnn_model is not None and all(ctype in rnn_models for ctype in ("RNN", "LSTM", "GRU"))
+    models_ready = cnn_model_loaded and all(rnn_models_loaded.values())
 
 
 # -------------------------------------------------------------------------
@@ -160,8 +181,11 @@ async def api_cnn_cases():
 
 @app.post("/api/cnn/classify")
 async def api_cnn_classify(req: CNNClassifyRequest):
-    if cnn_model is None or not models_ready:
-        raise HTTPException(status_code=503, detail="CNN model is not available")
+    if cnn_model is None or not cnn_model_loaded:
+        raise HTTPException(
+            status_code=503,
+            detail="CNN model is unavailable because trained weights could not be loaded"
+        )
 
     cases = {c["id"]: c for c in get_sample_chest_cases()}
     
@@ -301,6 +325,38 @@ async def api_rnn_series(
 
 @app.post("/api/rnn/forecast")
 async def api_rnn_forecast(req: RNNForecastRequest):
+
+    # Verify RNN model availability before inference
+    if req.cell_type == "COMPARE_ALL":
+        unavailable_models = [
+            ctype
+            for ctype in ("RNN", "LSTM", "GRU")
+            if not rnn_models_loaded.get(ctype, False)
+            or ctype not in rnn_models
+        ]
+
+        if unavailable_models:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Comparison unavailable because trained weights "
+                    f"could not be loaded for: {', '.join(unavailable_models)}"
+                )
+            )
+
+    else:
+        if (
+            not rnn_models_loaded.get(req.cell_type, False)
+            or req.cell_type not in rnn_models
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    f"{req.cell_type} model is unavailable because "
+                    "trained weights could not be loaded"
+                )
+            )
+
     market_data = generate_market_time_series(num_days=180, asset=req.asset, seed=req.seed)
     prices = np.array(market_data["prices"])
     total_len = len(prices)
